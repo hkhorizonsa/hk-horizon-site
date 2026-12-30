@@ -23,6 +23,8 @@ nav{display:flex;gap:22px;font-size:15px}
 nav a:hover{color:var(--gold2)}
 .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:11px 24px;border-radius:999px;border:1px solid var(--gold)}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.lang-btn{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.lang-btn:hover{background:var(--gold);color:var(--navy)}
 .hero{background:radial-gradient(900px 420px at 85% -10%,rgba(201,162,75,.32),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2) 60%,#132c4a);color:#fff;padding:92px 0 84px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;inset:auto -10% -55% -10%;height:280px;border-top:2px solid rgba(201,162,75,.55);border-radius:50%}
 .hero .wrap{position:relative;z-index:1;max-width:860px;text-align:center}
@@ -51,7 +53,9 @@ h2{font-size:clamp(27px,4vw,38px);color:var(--navy);text-align:center}
 .step p{color:var(--muted)}
 .export{background:linear-gradient(150deg,#10263f,var(--navy));color:#e8eef6}
 .export .wrap{max-width:920px}
-.export h2{color:#fff;text-align:left}
+.export h2{color:#fff}
+[dir="rtl"] .export h2{text-align:right}
+[dir="ltr"] .export h2{text-align:left}
 .export .rule{margin-inline:0}
 .export p{margin:22px 0;color:#cfdae9}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:30px 0}
@@ -62,7 +66,8 @@ h2{font-size:clamp(27px,4vw,38px);color:var(--navy);text-align:center}
 .export li:before{content:"◆ ";color:var(--gold);font-size:11px}
 .export li span{color:#aebdd2}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:start}
-.contact-grid h2{text-align:right}
+[dir="rtl"] .contact-grid h2{text-align:right}
+[dir="ltr"] .contact-grid h2{text-align:left}
 .contact-grid .rule{margin-inline:0}
 .social{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .social a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-weight:600}
@@ -80,18 +85,27 @@ footer b{color:#fff}
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">HK</span><span><b>إتش كي هورايزن</b><span>HK HORIZON</span></span></a>
-    <nav>
+    <a class="brand" href="#top"><span class="mark">HK</span><span><b id="brandName">إتش كي هورايزن</b><span>HK HORIZON</span></span></a>
+    <nav id="navAr">
       <a href="#services">خدماتنا</a>
       <a href="#why">لماذا نحن</a>
       <a href="#how">كيف نعمل</a>
       <a href="#export">التصدير</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
+    <nav id="navEn" hidden>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#how">How We Work</a>
+      <a href="#export">Export</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="lang-btn" id="langToggle" type="button">English</button>
   </div>
 </header>
 
 <main id="top">
+<div id="content-ar">
   <div class="hero">
     <div class="wrap">
       <div class="eyebrow">شركة إتش كي هورايزن — جدة</div>
@@ -173,40 +187,189 @@ footer b{color:#fff}
           <a href="https://www.instagram.com/hkhorizonsa" target="_blank" rel="noopener">Instagram — @hkhorizonsa</a>
           <a href="https://www.tiktok.com/@hkhorizonsa" target="_blank" rel="noopener">TikTok — @hkhorizonsa</a>
           <a href="https://www.youtube.com/@hkhorizonsa" target="_blank" rel="noopener">YouTube — @hkhorizonsa</a>
-          <a href="mailto:hkhorizonsa@gmail.com">hkhorizonsa@gmail.com</a>
+          <a href="mailto:export@hkhorizonsa.com">export@hkhorizonsa.com</a>
         </div>
       </div>
-      <form id="contactForm">
-        <label for="name">الاسم</label>
-        <input id="name" name="name" required autocomplete="name">
-        <label for="company">الشركة</label>
-        <input id="company" name="company" autocomplete="organization">
-        <label for="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" required autocomplete="email">
-        <label for="message">الرسالة</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
+      <form class="contactForm">
+        <label>الاسم</label>
+        <input name="name" required autocomplete="name">
+        <label>الشركة</label>
+        <input name="company" autocomplete="organization">
+        <label>البريد الإلكتروني</label>
+        <input name="email" type="email" required autocomplete="email">
+        <label>الرسالة</label>
+        <textarea name="message" rows="5" required></textarea>
         <button class="btn" type="submit">إرسال الرسالة</button>
       </form>
     </div>
   </section>
+</div>
+
+<div id="content-en" hidden>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">HK Horizon Company — Jeddah</div>
+      <h1>We market your business locally, and connect you with buyers internationally</h1>
+      <p>HK Horizon is a Saudi company based in Jeddah. We handle marketing, content production and market research, and we act as a broker between Saudi suppliers and international buyers.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#services">Explore our services</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services-en">
+    <div class="wrap">
+      <h2>Our Services</h2><div class="rule"></div>
+      <p class="sub">Pick one service, or combine them to fit what your business needs.</p>
+      <div class="grid">
+        <article class="card"><div class="num">01</div><h3>Advertising &amp; Marketing</h3><p>We plan and run your advertising campaigns: the message, the audience and the right channels, then follow up on performance.</p></article>
+        <article class="card"><div class="num">02</div><h3>Social Media Content Production</h3><p>We write, shoot and edit content tailored to each platform and its audience.</p></article>
+        <article class="card"><div class="num">03</div><h3>Market Research &amp; Competitor Analysis</h3><p>We gather information about your market and competitors and arrange it in a clear report you can base decisions on.</p></article>
+        <article class="card"><div class="num">04</div><h3>Company Profiles &amp; Proposals</h3><p>We write and design your company profile and presentations in Arabic and English.</p></article>
+        <article class="card"><div class="num">05</div><h3>Export Brokerage</h3><p>We introduce Saudi suppliers to international buyers and coordinate communication between both sides.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-en" class="why">
+    <div class="wrap">
+      <h2>Why HK Horizon</h2><div class="rule"></div>
+      <p class="sub" style="color:#b9c7da">Four points that sum up how we work.</p>
+      <div class="grid">
+        <article class="card"><h3>One party for every stage</h3><p>Research, content, advertising and export in one place, so you never repeat your brief to every provider.</p></article>
+        <article class="card"><h3>Based in Jeddah</h3><p>We work from a Red Sea coastal city, close to the local market and to the port.</p></article>
+        <article class="card"><h3>In Arabic and English</h3><p>We prepare content, profiles and correspondence in both languages, for your audience here and abroad.</p></article>
+        <article class="card"><h3>Clarity before we start</h3><p>We define the scope of work and its deliverables in writing, and we never promise numbers we cannot guarantee.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-en">
+    <div class="wrap">
+      <h2>How We Work</h2><div class="rule"></div>
+      <p class="sub">Three clear steps from first contact to delivery.</p>
+      <div class="steps">
+        <article class="step"><b>1</b><h3>Listen</h3><p>You tell us about your business and your goal, and we ask about any missing details.</p></article>
+        <article class="step"><b>2</b><h3>Plan</h3><p>We propose the scope, deliverables and timeline, and agree on them before we start.</p></article>
+        <article class="step"><b>3</b><h3>Deliver &amp; Review</h3><p>We complete what was agreed, present it to you, and revise it based on your feedback.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="export-en" class="export" dir="ltr" lang="en">
+    <div class="wrap">
+      <h2>Source from Saudi suppliers through a broker in Jeddah</h2><div class="rule"></div>
+      <p>HK Horizon introduces international buyers to Saudi suppliers and coordinates the conversation between them. We act as an intermediary. We are not the manufacturer or the seller, and the supply contract is made between you and the supplier.</p>
+      <div class="cols">
+        <div><h3>Find</h3><p>We look for Saudi suppliers that match your product brief.</p></div>
+        <div><h3>Introduce</h3><p>We put both sides in touch and arrange the first conversations.</p></div>
+        <div><h3>Coordinate</h3><p>We follow up on questions, sample requests and documents in Arabic and English.</p></div>
+      </div>
+      <h3 style="color:#fff">What to include in your enquiry</h3>
+      <ul>
+        <li><b>Product</b> <span>— Type, grade and specification</span></li>
+        <li><b>Quantity</b> <span>— First order, and repeat volume if you know it</span></li>
+        <li><b>Destination</b> <span>— Country and preferred port or airport</span></li>
+        <li><b>Timing</b> <span>— When you need the goods to arrive</span></li>
+        <li><b>Standards</b> <span>— Certificates or labelling your market requires</span></li>
+      </ul>
+      <a class="btn" href="#contact">Send a buyer enquiry</a>
+    </div>
+  </section>
+
+  <section id="contact-en">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact Us</h2><div class="rule"></div>
+        <p style="color:var(--muted);margin-top:18px">Tell us about your business and what you need, and we will reply with a clear next step.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/hkhorizonsa" target="_blank" rel="noopener">Instagram — @hkhorizonsa</a>
+          <a href="https://www.tiktok.com/@hkhorizonsa" target="_blank" rel="noopener">TikTok — @hkhorizonsa</a>
+          <a href="https://www.youtube.com/@hkhorizonsa" target="_blank" rel="noopener">YouTube — @hkhorizonsa</a>
+          <a href="mailto:export@hkhorizonsa.com">export@hkhorizonsa.com</a>
+        </div>
+      </div>
+      <form class="contactForm">
+        <label>Name</label>
+        <input name="name" required autocomplete="name">
+        <label>Company</label>
+        <input name="company" autocomplete="organization">
+        <label>Email</label>
+        <input name="email" type="email" required autocomplete="email">
+        <label>Message</label>
+        <textarea name="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <b>HK HORIZON — إتش كي هورايزن</b>
-    <p>شركة إتش كي هورايزن، شركة ذات مسؤولية محدودة | جدة، المملكة العربية السعودية</p>
+    <p id="footerAr">شركة إتش كي هورايزن، شركة ذات مسؤولية محدودة | جدة، المملكة العربية السعودية</p>
+    <p id="footerEn" hidden>HK Horizon Company, a Limited Liability Company | Jeddah, Kingdom of Saudi Arabia</p>
+    <p style="margin-top:8px"><a href="https://hkhorizonsa.com" style="color:var(--gold2)">hkhorizonsa.com</a></p>
   </div>
 </footer>
 
 <script>
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = new FormData(e.target);
-  var subject = 'طلب تواصل من موقع إتش كي هورايزن — ' + f.get('name');
-  var body = 'الاسم: ' + f.get('name') + '\nالشركة: ' + (f.get('company') || '-') +
+var TITLES = {
+  ar: 'إتش كي هورايزن | تسويق ومحتوى ووساطة تصدير من جدة',
+  en: 'HK Horizon | Marketing, Content & Export Brokerage from Jeddah'
+};
+function setLang(lang) {
+  var en = lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  document.getElementById('content-en').hidden = !en;
+  document.getElementById('content-ar').hidden = en;
+  document.getElementById('navEn').hidden = !en;
+  document.getElementById('navAr').hidden = en;
+  document.getElementById('footerEn').hidden = !en;
+  document.getElementById('footerAr').hidden = en;
+  document.getElementById('brandName').textContent = en ? 'HK Horizon' : 'إتش كي هورايزن';
+  document.getElementById('langToggle').textContent = en ? 'العربية' : 'English';
+  document.title = TITLES[lang];
+  try { localStorage.setItem('hk-lang', lang); } catch (e) {}
+}
+document.getElementById('langToggle').addEventListener('click', function () {
+  setLang(document.documentElement.lang === 'en' ? 'ar' : 'en');
+});
+try {
+  if (localStorage.getItem('hk-lang') === 'en') setLang('en');
+} catch (e) {}
+document.querySelectorAll('nav a').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var id = a.getAttribute('href').slice(1);
+    var en = document.documentElement.lang === 'en';
+    var target = document.getElementById(en ? id + '-en' : id);
+    if (target && target.offsetParent !== null) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+document.querySelectorAll('.contactForm').forEach(function (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(e.target);
+    var en = document.documentElement.lang === 'en';
+    var subject, body;
+    if (en) {
+      subject = 'Contact request from the HK Horizon website — ' + f.get('name');
+      body = 'Name: ' + f.get('name') + '\nCompany: ' + (f.get('company') || '-') +
+             '\nEmail: ' + f.get('email') + '\n\nMessage:\n' + f.get('message');
+    } else {
+      subject = 'طلب تواصل من موقع إتش كي هورايزن — ' + f.get('name');
+      body = 'الاسم: ' + f.get('name') + '\nالشركة: ' + (f.get('company') || '-') +
              '\nالبريد الإلكتروني: ' + f.get('email') + '\n\nالرسالة:\n' + f.get('message');
-  window.location.href = 'mailto:hkhorizonsa@gmail.com?subject=' +
-    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+    window.location.href = 'mailto:export@hkhorizonsa.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
 });
 </script>
 </body>
